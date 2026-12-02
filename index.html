@@ -389,6 +389,34 @@
       align-items: flex-start;
     }
 
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: var(--text-dark);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .rule-example {
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border-left: 4px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
     /* --- Modal --- */
     .modal-overlay {
       position: fixed;
@@ -1522,7 +1550,7 @@
               </div>
               <div
                 style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: 'Outfit', sans-serif; color: var(--text-dark); pointer-events: none;">
-                <span id="timerText">24</span>s
+                <span id="timerText">40</span>s
               </div>
             </div>
 
@@ -1689,74 +1717,169 @@
     <!-- Tab 3: Rules -->
     <section id="rules-view" class="view-section">
       <h2
-        style="font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: var(--text-dark); font-family: 'Outfit', sans-serif;">
-        Maslow 2026 Rules 📜</h2>
+        style="font-size: 2.5rem; text-align: center; margin-bottom: 30px; color: var(--text-dark); font-family: 'Outfit', sans-serif;">
+        Spelling Bee Contest 2027 — Rules 📜</h2>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+      <!-- Welcome & Objectives -->
+      <div class="rule-card" style="margin-bottom: 30px; border: 2px solid var(--border);">
+        <div style="font-size: 3rem; margin-bottom: 12px; text-align: center;">🐝</div>
+        <h3 class="rule-card-title" style="text-align: center; margin-bottom: 14px;">
+          We invite you to start getting ready for our Spelling Bee Contest 2027!
+        </h3>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-dark); margin-bottom: 18px;">
+          The Spelling Bee is about a lot more than just spelling. This event will give students the opportunity to:
+        </p>
+        <ul class="rule-list">
+          <li>🌟 <span>Strengthen both their socio-emotional and academic skills.</span></li>
+          <li>🤝 <span>Practice healthy competition and sportsmanship while building a sense of community.</span></li>
+          <li>🌍 <span>Have the enriching experience of gathering with and learning from students coming from different places.</span></li>
+          <li>📚 <span>Develop essential skills for studying, practicing, and preparing.</span></li>
+          <li>🗣️ <span>Use the English language in authentic contexts, while improving their listening comprehension, enriching their vocabulary, improving their pronunciation, and recognizing spelling patterns.</span></li>
+        </ul>
+      </div>
 
-        <!-- Rule 1 -->
+      <!-- Rules Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+
+        <!-- Competition Format & Stage Presence -->
         <div class="rule-card">
-          <div style="font-size: 3rem; margin-bottom: 15px;">👔</div>
-          <h3 class="rule-card-title">1. Uniforme (Dress Code)</h3>
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">🎤</div>
+          <h3 class="rule-card-title">Competition Format &amp; Stage Presence</h3>
           <ul class="rule-list">
-            <li>✅ <span><strong>Sí permitido:</strong> Camisa, corbata, saco de parada, jean azul y zapatos de suela
-                negros.</span></li>
-            <li>❌ <span><strong>No permitido:</strong> Pantalones anchos, rasgados o con bolsillos a los
-                costados.</span></li>
-            <li>🚫 <span><strong>Calzado prohibido:</strong> Deportes, de colores o con cordones.</span></li>
+            <li><span class="rule-num">1</span> <div>We will have a word caller to announce the words.</div></li>
+            <li><span class="rule-num">2</span> <div>There should be up to three students competing for each grade.</div></li>
+            <li><span class="rule-num">3</span> <div>We will include a practice round before the competition. This round will allow students to become familiar with the competition format and reduce their stress. No students will be eliminated during the practice round.</div></li>
+            <li><span class="rule-num">4</span> <div>During the competition, students must remain standing and look at the judges to ensure that their spelling is clearly heard. If a student makes a mistake, the judges will indicate the error, and the student will then sit down.</div></li>
+            <li><span class="rule-num">5</span> <div>Once a student begins spelling, they must do so continuously. Pauses longer than <strong>5 seconds</strong> will result in elimination.</div></li>
           </ul>
         </div>
 
-        <!-- Rule 2 -->
+        <!-- Spelling Procedure & Lifelines -->
         <div class="rule-card">
-          <div style="font-size: 3rem; margin-bottom: 15px;">⏰</div>
-          <h3 class="rule-card-title">2. Asistencia (Punctuality)</h3>
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">🛟</div>
+          <h3 class="rule-card-title">Spelling Procedure &amp; Lifelines</h3>
           <ul class="rule-list">
-            <li>🚪 <span>Obligatoria 100%, sin recesos ni permisos de retiro antes de tiempo.</span></li>
-            <li>👦👧 <span><strong>1.º a 6.º EGB:</strong> Ingreso 08:15 a 08:25 (Puertas cierran 08:30).</span></li>
-            <li>🔒 <span>Cero ingresos tras el cierre de puertas.</span></li>
-          </ul>
-        </div>
-
-        <!-- Rule 3 -->
-        <div class="rule-card">
-          <div style="font-size: 3rem; margin-bottom: 15px;">🎤</div>
-          <h3 class="rule-card-title">3. En el Escenario</h3>
-          <ul class="rule-list">
-            <li>🗣️ <span>Pronuncia la palabra antes y después de deletrearla.</span></li>
-            <li>⏳ <span>Solo <strong>5 segundos</strong> para empezar.</span></li>
-            <li>🎯 <span>Pronunciación estricta de fonemas (b, v, c, s, z). Equivocarse es eliminación directa.</span>
+            <li>
+              <span class="rule-num">6</span>
+              <div>
+                Students must follow these steps when spelling:
+                <div class="rule-example">
+                  <strong>Open word / spell word / close word</strong><br>
+                  <em>Example:</em> <strong>bear / b-e-a-r / bear</strong>
+                </div>
+                <p style="margin-top: 10px;">
+                  Before beginning to spell (after opening the word but before starting to spell it), the participant may ask the Word Caller for <strong>ONE</strong> of the following options to ensure they have understood the word correctly:
+                </p>
+                <div class="rule-example">
+                  <strong>Lifelines:</strong><br>
+                  <strong>A.</strong> Word Caller repeats the word.<br>
+                  <strong>B.</strong> Word Caller says the word's definition.<br>
+                  <strong>C.</strong> Word Caller uses the word in a sentence.
+                </div>
+              </div>
             </li>
-            <li>🤫 <span>El público debe hacer completo silencio. Ruido = descalificación.</span></li>
+            <li>
+              <span class="rule-num">7</span>
+              <div>
+                Once the student has begun spelling (after opening the word and starting to spell it), they may request to start over, <strong>ONLY IF</strong> they have not made any mistakes. To do so, they must ask the judge: <em>"May I start again?"</em> If allowed, they must repeat the entire procedure: open, spell, and close the word. Failure to open or close the word properly will result in elimination.
+              </div>
+            </li>
           </ul>
         </div>
 
-        <!-- Rule 4 -->
-        <div class="rule-card">
-          <div style="font-size: 3rem; margin-bottom: 15px;">🛟</div>
-          <h3 class="rule-card-title">4. Comodines (Lifelines)</h3>
+        <!-- Double Letters, Capitals & Special Characters -->
+        <div class="rule-card" style="grid-column: 1 / -1;">
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">🔤</div>
+          <h3 class="rule-card-title">Double Letters, Capital Letters &amp; Special Characters</h3>
           <ul class="rule-list">
-            <li>🚫 <span><strong>Ronda 1:</strong> No hay comodines.</span></li>
-            <li>✅ <span><strong>Rondas siguientes:</strong> 1 comodín máximo por ronda por estudiante.</span></li>
-            <li>🔄 <span><em>"May I start over, please?"</em></span></li>
-            <li>📖 <span><em>"May I have a definition, please?"</em></span></li>
-            <li>📝 <span><em>"May I get an example, please?"</em></span></li>
+            <li>
+              <span class="rule-num">8</span>
+              <div>
+                If there is a double letter, the student can either say the repeated letter twice or say the word <strong>"double"</strong> in front of the letter. For example:
+                <div class="rule-example">
+                  <strong>parrot / p-a-r-r-o-t / parrot</strong><br>
+                  <strong>parrot / p-a-double r-o-t / parrot</strong>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="rule-num">9</span>
+              <div>
+                Capital letters and special characters, including spaces, must be mentioned. Otherwise, the word will be considered incorrect.
+                <div class="rule-example">
+                  <strong>Judge:</strong> Andrea, please spell "Norway"<br>
+                  <strong>Andrea:</strong> Norway / <strong>capital N</strong> - o - r - w - a - y / Norway<br>
+                  <em>(Note that the capital letter was mentioned.)</em>
+                </div>
+                <div class="rule-example">
+                  <strong>Judge:</strong> Sergio, please spell "far away"<br>
+                  <strong>Sergio:</strong> far away / f - a - r - <strong>space</strong> - a - w - a - y / far away<br>
+                  <em>(Note that the space was mentioned.)</em>
+                </div>
+                <div class="rule-example">
+                  <strong>Judge:</strong> Fernanda, please spell "merry-go-round"<br>
+                  <strong>Fernanda:</strong> merry-go-round / m - e - r - r - y - <strong>dash</strong> - g - o - <strong>dash</strong> - r - o - u - n - d / merry-go-round<br>
+                  <em>(Note that the dash was mentioned. Students can say "hyphen" or "dash.")</em>
+                </div>
+              </div>
+            </li>
           </ul>
         </div>
 
-        <!-- Rule 5 -->
+        <!-- Pronunciation & Spelling Conventions -->
         <div class="rule-card">
-          <div style="font-size: 3rem; margin-bottom: 15px;">🏆</div>
-          <h3 class="rule-card-title">5. La Racha (Tie-Breaker)</h3>
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">🗣️</div>
+          <h3 class="rule-card-title">Pronunciation &amp; American English Spelling</h3>
           <ul class="rule-list">
-            <li>🔥 <span>Si no hay errores en ronda difícil, gana la racha de aciertos <strong>sin
-                  errores</strong>.</span></li>
-            <li>📉 <span>Un solo error y la racha se rompe por completo.</span></li>
-            <li>📝 <span>El jurado llevará estricto registro de la racha máxima alcanzada.</span></li>
-            <li>🤝 <span>Si aún así hay empate, ambos ganan.</span></li>
+            <li><span class="rule-num">10</span> <div>Although this is not a pronunciation competition, students should do their best to pronounce each letter of the word clearly and loudly enough to be understood by the judges. If a judge requires the student to repeat the spelling, they must repeat the entire spelling procedure: open, spell, and close the word.</div></li>
+            <li><span class="rule-num">11</span> <div>The students should do their best to pronounce each letter correctly. They should pay special attention to differentiating between the letters <strong>v and b</strong>, <strong>c and z</strong>, <strong>m and n</strong>, as well as <strong>t and d</strong>.</div></li>
+            <li><span class="rule-num">12</span> <div>All words must be spelled using <strong>American English conventions</strong>. While students may pronounce words with a British accent, spelling in British English will not be accepted. Contestants should familiarize themselves with American English spelling rules to ensure accuracy during the competition.</div></li>
           </ul>
         </div>
 
+        <!-- Elimination Process & Winners -->
+        <div class="rule-card">
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">🏆</div>
+          <h3 class="rule-card-title">Elimination Process &amp; Winners</h3>
+          <ul class="rule-list">
+            <li><span class="rule-num">13</span> <div>If a student makes a mistake when spelling a word, the same word will be given to the next participant.</div></li>
+            <li>
+              <span class="rule-num">14</span>
+              <div>
+                The elimination process for determining 1st, 2nd, and 3rd place winners will be as follows:
+                <div class="rule-example">
+                  • Students in each grade will spell words from the list provided to the schools for <strong>4 rounds</strong> or until there are <strong>five or fewer participants</strong> remaining, whichever occurs first. It is essential to complete each round before moving to the next step to ensure all students have equal opportunities.<br><br>
+                  • Judges will select more challenging words for the final rounds; these words will not be shared with the students previously.<br><br>
+                  • At this point, the judges will conduct additional elimination rounds to determine who will take 3rd place, 1st, and 2nd place. The round must be completed to declare a winner. For example, if Student A makes a mistake, Student B must complete the round by spelling the same word correctly to be declared the winner.
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Judges, Silence & Conduct -->
+        <div class="rule-card" style="grid-column: 1 / -1;">
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">⚖️</div>
+          <h3 class="rule-card-title">Judges, Silence &amp; Conduct</h3>
+          <ul class="rule-list">
+            <li><span class="rule-num">15</span> <div>The judges are in complete control of the competition. Their decision is final and unappealable.</div></li>
+            <li><span class="rule-num">16</span> <div>Contestants, guests, and anyone present in the room must remain completely silent and avoid making any noise or gestures that could distract or hint at the correct spelling of the assigned word. If the judge deems it necessary, contestants, parents, guests, or any other person present may be asked to leave the room.</div></li>
+            <li><span class="rule-num">17</span> <div>Failure to comply with the competition rules will result in the participant's disqualification. It is essential that all attendees respect the contestants by avoiding entering or leaving the room while the students are competing.</div></li>
+            <li><span class="rule-num">18</span> <div>The judges will only communicate in English with the contestants, parents, guests, and school staff throughout the entire competition.</div></li>
+            <li><span class="rule-num">19</span> <div>Word lists of any kind are not permitted in the competition rooms.</div></li>
+            <li><span class="rule-num">20</span> <div>All attendees must respect the competition rules and the decisions made by the judges at all times. It is important that they support the student by transmitting confidence, calmness, sportsmanship, and respect to ensure that the student can fully enjoy the experience.</div></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Closing Message -->
+      <div class="rule-card" style="margin-top: 30px; text-align: center; border: 2px solid var(--primary); background: linear-gradient(135deg, #FFF8D6 0%, var(--surface) 100%);">
+        <div style="font-size: 2.5rem; margin-bottom: 10px;">🏅🐝</div>
+        <p style="font-size: 1.25rem; font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--text-dark); line-height: 1.6;">
+          We wish you the best of luck, and hope you have a great experience practicing for the International Spelling Bee.<br>
+          You are already a <span style="color: #b45309; font-weight: 800; letter-spacing: 2px;">w-i-n-n-e-r!</span>
+        </p>
       </div>
     </section>
 
@@ -3373,7 +3496,7 @@
       correctCount: 0,
       results: [],
       timerInterval: null,
-      timeLeft: 24,
+      timeLeft: 40,
       isTimerActive: false,
       britishVoice: null,
       usedLifelines: { replay: false, example: false, def: false },
@@ -3951,7 +4074,7 @@
       els.btnPlayAudio.disabled = false;
       state.lifelinesThisWord = [];
 
-      els.timerText.textContent = '24';
+      els.timerText.textContent = '40';
       els.timerBar.style.width = '100%';
       els.timerBar.style.backgroundColor = 'var(--secondary)';
 
@@ -3999,11 +4122,11 @@
         const secondsVisible = Math.ceil(state.timeLeft / 10);
         els.timerText.textContent = secondsVisible;
 
-        const percentage = (state.timeLeft / 240) * 100;
+        const percentage = (state.timeLeft / 400) * 100;
         els.timerBar.style.width = percentage + '%';
 
-        if (state.timeLeft < 80) els.timerBar.style.backgroundColor = 'var(--danger)';
-        else if (state.timeLeft < 160) els.timerBar.style.backgroundColor = '#FFD700'; // Gold/Yellow
+        if (state.timeLeft < 133) els.timerBar.style.backgroundColor = 'var(--danger)';
+        else if (state.timeLeft < 267) els.timerBar.style.backgroundColor = '#FFD700'; // Gold/Yellow
         else els.timerBar.style.backgroundColor = 'var(--secondary)';
 
         if (state.timeLeft <= 0) {
@@ -4014,7 +4137,7 @@
     }
 
     function startTimer() {
-      state.timeLeft = 240; // 24 seconds (240 * 100ms)
+      state.timeLeft = 400; // 40 seconds (400 * 100ms)
       resumeTimer();
     }
 
@@ -4094,8 +4217,8 @@
       els.overlayResult.classList.add('show');
 
       // Save result
-      let timeSpent = ((240 - state.timeLeft) / 10).toFixed(1);
-      if (isTimeout) timeSpent = "24.0";
+      let timeSpent = ((400 - state.timeLeft) / 10).toFixed(1);
+      if (isTimeout) timeSpent = "40.0";
 
       state.results.push({
         word: currentItem.word,
