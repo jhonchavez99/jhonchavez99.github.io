@@ -1440,8 +1440,8 @@
 
         <div class="start-practice-wrapper" id="startPracticeWrapper">
           <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Ready to test your spelling? 🐝</h2>
-          <p style="color:var(--text-muted); margin-bottom: 30px;">Timer starts exactly after the audio finishes
-            playing.</p>
+          <p style="color:var(--text-muted); margin-bottom: 10px;">Timer starts exactly after the audio finishes playing.</p>
+          <p style="color: var(--text-dark); background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 10px 16px; display: inline-block; font-weight: 600; font-size: 0.95rem; margin-bottom: 25px;">🔤 Remember: Always start every word with a <strong>Capital Letter</strong> (e.g., <em>Salad</em>, <em>Monday</em>).</p>
 
           <div
             style="max-width: 400px; margin: 0 auto 30px; display: flex; flex-direction: column; gap: 15px; text-align: left;">
@@ -1550,6 +1550,8 @@
                 <span id="timerText">40</span>s
               </div>
             </div>
+
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">🔤 Start the word with a <strong>Capital Letter</strong> (e.g., <em>Salad</em>, <em>Monday</em>)</div>
 
             <input type="text" id="spellingInput" name="spelling-answer" class="spelling-input"
               placeholder="Type here..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
@@ -4102,7 +4104,7 @@
         els.btnSubmit.disabled = false;
         // Disable big audio button so it only plays once
         els.btnPlayAudio.disabled = true;
-        els.spellingInput.placeholder = "Type the word here...";
+        els.spellingInput.placeholder = "Start with a Capital Letter...";
         els.spellingInput.focus();
       });
     }
@@ -4167,6 +4169,12 @@
       state.isTimerActive = false;
     }
 
+    function formatExpectedPracticeWord(word) {
+      const trimmed = String(word || '').trim();
+      if (!trimmed) return '';
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
     function handleSubmission(isTimeout = false) {
       stopTimer();
       els.spellingInput.disabled = true;
@@ -4174,10 +4182,11 @@
       els.btnPlayAudio.disabled = true;
 
       const currentItem = state.practiceList[state.practiceIndex];
-      const targetWord = currentItem.word.toLowerCase().trim();
-      const typedWord = els.spellingInput.value.toLowerCase().trim();
+      const expectedWord = formatExpectedPracticeWord(currentItem.word);
+      const typedWord = els.spellingInput.value.trim();
 
-      const isCorrect = !isTimeout && targetWord === typedWord;
+      const isCorrect = !isTimeout && expectedWord === typedWord;
+      const isCapitalizationOnlyError = !isTimeout && !isCorrect && expectedWord.toLowerCase() === typedWord.toLowerCase();
       let timeoutDuration = 1500;
 
       // Flash effect & Streak
@@ -4190,13 +4199,18 @@
         state.correctCount++;
         updatePodiumHint();
       } else {
+        const wrongTitle = isTimeout
+          ? "Time's up!"
+          : (isCapitalizationOnlyError
+            ? (typedWord.charAt(0) !== expectedWord.charAt(0) ? "Remember to start with a Capital Letter!" : "Check your capital letters!")
+            : "Not quite!");
         els.practiceBox.classList.add('wrong-flash');
         els.overlayResult.innerHTML = `
                     <div style="font-size: 5rem; color: var(--text-dark); margin-bottom: 10px;">❌</div>
                     <div style="font-size: 1.5rem; color: var(--text-dark); font-family: 'Outfit', sans-serif;">
-                        ${isTimeout ? "Time's up!" : "Not quite!"}<br>
+                        ${wrongTitle}<br>
                         Correct spelling:<br>
-                        <strong style="font-size: 2.5rem; letter-spacing: 2px;">${currentItem.word}</strong>
+                        <strong style="font-size: 2.5rem; letter-spacing: 2px;">${expectedWord}</strong>
                     </div>
                 `;
         els.overlayResult.style.color = 'var(--text-dark)';
@@ -4215,7 +4229,7 @@
       if (isTimeout) timeSpent = "40.0";
 
       state.results.push({
-        word: currentItem.word,
+        word: expectedWord,
         typed: typedWord === "" ? (isTimeout ? "[Time Out]" : "EMPTY") : typedWord,
         isCorrect: isCorrect,
         timeSpent: timeSpent,
