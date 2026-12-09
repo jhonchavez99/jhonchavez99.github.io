@@ -1441,7 +1441,7 @@
         <div class="start-practice-wrapper" id="startPracticeWrapper">
           <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Ready to test your spelling? 🐝</h2>
           <p style="color:var(--text-muted); margin-bottom: 10px;">Timer starts exactly after the audio finishes playing.</p>
-          <p style="color: var(--text-dark); background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 10px 16px; display: inline-block; font-weight: 600; font-size: 0.95rem; margin-bottom: 25px;">🔤 Remember: Always use <strong>Capital Letters</strong> for proper nouns (e.g., <em>Monday</em>, <em>Antarctica</em>, <em>Pacific Ocean</em>).</p>
+          <p style="color: var(--text-dark); background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 10px 16px; display: inline-block; font-weight: 600; font-size: 0.95rem; margin-bottom: 25px;">🔤 Remember: Use <strong>Capital Letters</strong> ONLY for proper nouns (e.g., <em>Monday</em>, <em>Pacific Ocean</em>) and <strong>lowercase</strong> for regular words (e.g., <em>salad</em>).</p>
 
           <div
             style="max-width: 400px; margin: 0 auto 30px; display: flex; flex-direction: column; gap: 15px; text-align: left;">
@@ -1551,7 +1551,7 @@
               </div>
             </div>
 
-            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">🔤 Use <strong>Capital Letters</strong> for proper nouns (e.g., <em>Monday</em>, <em>Pacific Ocean</em>)</div>
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">🔤 Use <strong>Capital Letters</strong> only for proper nouns; keep regular words <strong>lowercase</strong>.</div>
 
             <input type="text" id="spellingInput" name="spelling-answer" class="spelling-input"
               placeholder="Type here..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
@@ -4180,11 +4180,7 @@
       const typedWord = els.spellingInput.value.trim();
       const hasRequiredCapitals = /[A-Z]/.test(expectedWord);
 
-      const isCorrect = !isTimeout && (
-        hasRequiredCapitals
-          ? typedWord === expectedWord
-          : typedWord.toLowerCase() === expectedWord.toLowerCase()
-      );
+      const isCorrect = !isTimeout && typedWord === expectedWord;
       const isCapitalizationOnlyError = !isTimeout && !isCorrect && expectedWord.toLowerCase() === typedWord.toLowerCase();
       let timeoutDuration = 1500;
 
@@ -4201,7 +4197,7 @@
         const wrongTitle = isTimeout
           ? "Time's up!"
           : (isCapitalizationOnlyError
-            ? "Remember to capitalize proper nouns!"
+            ? (hasRequiredCapitals ? "Remember to capitalize proper nouns!" : "This word should be lowercase!")
             : "Not quite!");
         els.practiceBox.classList.add('wrong-flash');
         els.overlayResult.innerHTML = `
